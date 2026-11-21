@@ -1,4 +1,4 @@
-# SUPER AWESOME PROJECT!!!
+# Nibble
 My slack bot for #kaihangs-shitdump! Undergoing a python rewrite so i can learn py
 
 
