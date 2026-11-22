@@ -4,6 +4,9 @@
 FROM python:alpine AS base
 WORKDIR /app
 
+# Pull patched Alpine packages (openssl/libssl3, libcrypto3, zlib) even if the base image is stale
+RUN apk upgrade --no-cache
+
 # ==========================================
 # Production Release Stage
 # ==========================================
@@ -21,7 +24,8 @@ RUN addgroup -g 1000 appgroup && \
 COPY --chown=appuser:appgroup requirements.txt ./
 
 # Install dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --upgrade pip "setuptools>=84.1.0" && \
+    pip install --no-cache-dir -r requirements.txt
 
 # Copy your source code
 COPY --chown=appuser:appgroup . .

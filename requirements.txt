@@ -3,3 +3,6 @@ pytest==9.1.1
 ruff==0.16.9
 slack-cli-hooks==0.3.0
 python_dotenv==1.2.4
+# Security floors for transitive deps (Trivy findings)
+urllib3>=2.8.0
+msgpack>=1.2.3
