@@ -7,6 +7,7 @@ from slack_bolt.context import say
 from slack_sdk.errors import SlackApiError
 
 from constants import CHANNEL_ID, GROUP_ID, OWNER_ID, CANVAS_URL
+from heartbeat import start_heartbeat
 
 load_dotenv()
 
@@ -139,5 +140,6 @@ def handle_left_member(event, say, logger):
     say(f'Bye <@{user_id}>! It was nice having you in <#{CHANNEL_ID}>!')
 
 if __name__ == "__main__":
+    start_heartbeat(interval=60)
     handler = SocketModeHandler(app, slack_app_token)
     handler.start()
