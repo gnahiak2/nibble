@@ -11,7 +11,8 @@ def _beat(url: str, interval: int) -> None:
     stop = threading.Event()
     while not stop.wait(interval):
         try:
-            with urllib.request.urlopen(url, timeout=10) as resp:
+            req = urllib.request.Request(url, headers={"User-Agent": "nibble-heartbeat/1.0"})
+            with urllib.request.urlopen(req, timeout=10) as resp:
                 resp.read()
         except Exception as exc:  # keep the heartbeat alive through transient errors
             logger.warning(f"heartbeat failed: {exc}")
